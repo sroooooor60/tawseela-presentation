@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة توصيلة - الملف التعريفي والتقني | م. مصطفى أحمد عبد المنعم سرور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --orange: #FF7A00;
+      --orange-dark: #D95B00;
+      --orange-soft: #FFF4E8;
+      --teal: #00897B;
+      --teal-dark: #005B4F;
+      --teal-soft: #E6F6F4;
+      --slate: #0F172A;
+      --slate-mid: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #EEF2F6;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--slate);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* شريط التحكم العلوي للويب فقط (يختفي عند الطباعة) */
+    .top-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--orange);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .toolbar-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      border: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 15px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-tool:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* حاوية الصفحة بمقاس A4 بالعرض */
+    .page {
+      width: 297mm;
+      max-width: calc(100% - 28px);
+      min-height: 196mm;
+      margin: 22px auto;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 12px 38px rgba(15, 23, 42, 0.08);
+      padding: 24px 32px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--teal-soft);
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-badge-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--slate);
+    }
+
+    .page-subtitle-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 137, 123, 0.25);
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    /* الغلاف الرئيسي */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 12% 18%, rgba(0, 137, 123, 0.08), transparent 45%),
+                  radial-gradient(circle at 88% 82%, rgba(255, 122, 0, 0.09), transparent 45%),
+                  #FFFFFF;
+      border-top: 6px solid var(--teal);
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-pill {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border: 1px solid rgba(255, 122, 0, 0.35);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cover-main {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .cover-heading {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--slate);
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .cover-heading span {
+      color: var(--orange);
+    }
+
+    .cover-desc {
+      font-size: 15px;
+      color: var(--slate-mid);
+      margin-bottom: 20px;
+      line-height: 1.75;
+    }
+
+    .cover-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat.orange {
+      border-right-color: var(--orange);
+    }
+
+    .mini-stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--slate);
+      line-height: 1.2;
+    }
+
+    .mini-stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .cover-logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #F8FAFC, #FFFFFF);
+      border: 2px solid var(--teal-soft);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 137, 123, 0.08);
+    }
+
+    .cover-logo-box img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 28px;
+    }
+
+    .cover-logo-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .cover-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--slate);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .cover-bottom-bar strong {
+      color: #FDBA74;
+    }
+
+    /* صفحة التعريف الشخصي والشهادات */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.45fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dev-card {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--orange);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .dev-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--teal);
+      box-shadow: 0 6px 18px rgba(0, 137, 123, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .dev-name {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--slate);
+    }
+
+    .dev-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+
+    .dev-bio {
+      font-size: 11.5px;
+      color: var(--slate-mid);
+      line-height: 1.65;
+      text-align: right;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .play-apps-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--teal-soft);
+      border: 1.5px solid rgba(0, 137, 123, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    .play-apps-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1.1;
+    }
+
+    .play-apps-desc {
+      font-size: 10.8px;
+      color: var(--slate-mid);
+      font-weight: 700;
+    }
+
+    .play-link-text {
+      font-size: 9.5px;
+      color: var(--teal-dark);
+      direction: ltr;
+      display: inline-block;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .qr-box-small {
+      background: #fff;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .certs-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .certs-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 122, 0, 0.3);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--orange-dark);
+    }
+
+    .certs-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .cert-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cert-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: contain;
+      background: #F8FAFC;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .cert-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .cert-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* نظام الشبكات الشجرية التفاعلية */
+    .interactive-hint {
+      font-size: 11.5px;
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      border: 1px dashed var(--orange);
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .tree-root-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .tree-node-root {
+      background: linear-gradient(135deg, var(--slate), #1E293B);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 16px;
+      border: 2px solid var(--orange);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .tree-node-root:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 122, 0, 0.25);
+    }
+
+    .tree-stem-v {
+      width: 2px;
+      height: 18px;
+      background: var(--teal);
+      margin: 0 auto;
+    }
+
+    .tree-branch-bar {
+      width: 84%;
+      height: 2px;
+      background: var(--teal);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .tree-level-2 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+      position: relative;
+    }
+
+    .tree-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tree-col-line {
+      width: 2px;
+      height: 14px;
+      background: var(--teal);
+    }
+
+    .tree-node-btn {
+      width: 100%;
+      background: #fff;
+      border: 1.8px solid var(--teal);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .tree-node-btn:hover {
+      background: var(--teal-soft);
+      transform: translateY(-2px);
+    }
+
+    .tree-node-btn.active {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      border-color: var(--teal-dark);
+      box-shadow: 0 6px 16px rgba(0, 137, 123, 0.25);
+    }
+
+    .tree-node-btn.active .node-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .node-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .node-sub {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* حاوية التفرعات الداخلية التفاعلية */
+    .collapsible-panel {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .collapsible-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sub-tree-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--orange);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .sub-tree-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sub-tree-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sub-node-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: right;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.18s ease;
+    }
+
+    .sub-node-btn:hover,
+    .sub-node-btn.active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+    }
+
+    .sub-node-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate);
+      display: block;
+    }
+
+    .sub-node-hint {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .detail-reveal-card {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(0, 137, 123, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .detail-reveal-card.open {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .detail-reveal-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 11.5px;
+      color: var(--slate-mid);
+    }
+
+    .detail-list li::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--orange);
+      border-radius: 50%;
+      margin-left: 7px;
+      vertical-align: middle;
+    }
+
+    /* شبكة التفاصيل + لقطات الشاشة في الصفحات التفصيلية */
+    .app-detail-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .app-tree-static {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-root-badge {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .app-root-badge.orange {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    }
+
+    .app-root-badge.slate {
+      background: linear-gradient(135deg, var(--slate), #1E293B);
+    }
+
+    .app-branches-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .branch-card {
+      background: #F8FAFC;
+      border: 1.2px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .branch-card.orange {
+      border-top-color: var(--orange);
+    }
+
+    .branch-card:hover {
+      background: #fff;
+      border-color: var(--teal);
+    }
+
+    .branch-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .branch-card-items {
+      list-style: none;
+      font-size: 11px;
+      color: var(--slate-mid);
+      line-height: 1.55;
+    }
+
+    .branch-card-items li::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: var(--teal);
+      border-radius: 50%;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .branch-card.orange .branch-card-items li::before {
+      background: var(--orange);
+    }
+
+    .screens-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .screens-showcase.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .phone-frame {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 270px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0F172A;
+    }
+
+    .phone-frame-caption {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-mid);
+      margin-top: 5px;
+    }
+
+    /* الجداول والبطاقات التقنية */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .tech-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+
+    .tech-box.orange {
+      border-right-color: var(--orange);
+    }
+
+    .tech-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tech-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--slate-mid);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 10.8px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .qr-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .qr-card {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    .qr-card-url {
+      font-size: 10.5px;
+      color: var(--teal-dark);
+      direction: ltr;
+      display: inline-block;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    /* إعدادات الطباعة A4 بالعرض */
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff !important;
+      }
+
+      .no-print,
+      .top-toolbar,
+      .interactive-hint {
+        display: none !important;
+      }
+
+      .page {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 186mm !important;
+        margin: 0 !important;
+        padding: 14px 20px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* إظهار الشبكة الرئيسية مفتوحة تلقائياً عند الطباعة */
+      #master-tree-panel {
+        display: block !important;
+      }
+
+      .print-auto-open {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التحكم العلوي في المتصفح (يختفي في الطباعة) -->
+  <div class="top-toolbar no-print">
+    <div class="toolbar-brand">
+      <img src="images/logo.png" alt="شعار توصيلة" />
+      <span>العرض التعريفي والتقني لمنظومة توصيلة | م. مصطفى أحمد عبد المنعم سرور</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-tool btn-outline-light" onclick="toggleAllInteractive(true)">توسيع الشبكة التفاعلية</button>
+      <button class="btn-tool btn-outline-light" onclick="toggleAllInteractive(false)">طي الشبكة</button>
+      <button class="btn-tool btn-print" onclick="window.print()">طباعة / حفظ كملف PDF</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       الصفحة 1: الغلاف الرئيسي
+       ========================================================= -->
+  <section class="page cover-page">
+    <div class="cover-top">
+      <span class="cover-pill">ملف تعريفي وتقني متكامل | مشروع التحول الرقمي والنقل الذكي</span>
+      <span style="font-size:12px; font-weight:700; color:var(--muted);">محافظة الوادي الجديد — مركز الخارجة</span>
+    </div>
+
+    <div class="cover-main">
+      <div>
+        <h1 class="cover-heading">
+          منظومة <span>توصيلة</span> الذكية<br />
+          لخدمات التوصيل والنقل
+        </h1>
+        <p class="cover-desc">
+          منصة رقمية متكاملة مبنية بأحدث تقنيات الهواتف الذكية والذكاء الاصطناعي والسحابة، تهدف إلى تنظيم خدمات التوصيل والنقل وتوفير فرص عمل آمنة ومستدامة لشباب محافظة الوادي الجديد، مع منظومة رقابة إدارية وحماية كاملة لبيانات المواطنين والكباتن.
+        </p>
+
+        <div class="cover-stats-strip">
+          <div class="mini-stat orange">
+            <div class="mini-stat-val">+7,500</div>
+            <div class="mini-stat-lbl">أوردر ناجح فعلياً</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val">169</div>
+            <div class="mini-stat-lbl">كابتن دليفري مسجل</div>
+          </div>
+          <div class="mini-stat orange">
+            <div class="mini-stat-val">60</div>
+            <div class="mini-stat-lbl">كابتن درايفر مسجل</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val">7 شهور</div>
+            <div class="mini-stat-lbl">تشغيل فعلي بالخارجة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-logo-box">
+        <img src="images/logo.png" alt="شعار منصة توصيلة" />
+        <div class="cover-logo-caption">منصة توصيلة — Tawseela System</div>
+      </div>
+    </div>
+
+    <div class="cover-bottom-bar">
+      <div>إعداد وتطوير: <strong>م. مصطفى أحمد عبد المنعم سرور</strong> — مطور تطبيقات Flutter ومؤسس منصة توصيلة</div>
+      <div>البوابة الإلكترونية: <strong>twsilasystem.com</strong> | للتواصل: <strong>01113606669</strong></div>
+    </div>
+
+    <div class="page-footer">
+      <span>منصة توصيلة — الملف التعريفي والتقني الرسمي</span>
+      <span>صفحة 1</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       الصفحة 2: التعريف بالمطور والخبرات والشهادات المعتمدة
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">1</div>
+        <h2 class="page-title">التعريف بمؤسس ومطور المنظومة والاعتمادات المهنية</h2>
+      </div>
+      <span class="page-subtitle-tag">خبرة عملية معتمدة في تطوير تطبيقات الموبايل</span>
+    </div>
+
+    <div class="profile-grid">
+      <!-- بطاقة التعريف الشخصي + Google Play -->
+      <div class="dev-card">
+        <img class="dev-avatar" src="images/profile.jpg" alt="مصطفى أحمد عبد المنعم سرور" />
+        <div class="dev-name">مصطفى أحمد عبد المنعم سرور</div>
+        <div class="dev-role">مطور تطبيقات موبايل (Flutter &amp; Dart) ومؤسس منصة توصيلة</div>
+
+        <div class="dev-bio">
+          مطور برمجيات متخصص في بناء تطبيقات الهواتف الذكية والأنظمة السحابية المتكاملة، قمت بتصميم وبناء منظومة توصيلة بالكامل (تطبيق العملاء، تطبيق الكابتن، تطبيق الإدارة، السيرفر، وبوتات الذكاء الاصطناعي) لخدمة محافظة الوادي الجديد وتوفير حلول نقل وتوصيل ذكية وآمنة.
+        </div>
+
+        <div class="play-apps-box">
+          <div>
+            <div class="play-apps-num">12 تطبيقاً على Google Play</div>
+            <div class="play-apps-desc">خبرة عملية موثقة بنشر 12 تطبيقاً متاحاً للتحميل حالياً على متجر جوجل بلاي الرسمي.</div>
+            <span class="play-link-text">play.google.com/store/apps/developer?id=Mostafa+Sroor</span>
+          </div>
+          <div class="qr-box-small" id="qr-play-dev"></div>
+        </div>
+      </div>
+
+      <!-- عمود الشهادات المعتمدة -->
+      <div class="certs-column">
+        <div class="certs-summary-bar">
+          <span>الشهادات التدريبية المعتمدة في تطوير تطبيقات Flutter &amp; Dart</span>
+          <span>إجمالي: 70 ساعة تدريبية معتمدة (Udemy)</span>
+        </div>
+
+        <div class="certs-pair">
+          <div class="cert-card">
+            <img src="images/cert1.png" alt="شهادة Complete Flutter and Dart Development Course" />
+            <div class="cert-title">Complete Flutter &amp; Dart Development Course [Arabic]</div>
+            <div class="cert-meta">
+              المدة: 54 ساعة تدريبية | التاريخ: 3 يناير 2025<br />
+              رقم الشهادة: UC-1efa0f38-8d82-48d1-a16a-e19c2f18d33e
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <img src="images/cert2.png" alt="شهادة Flutter Advanced Course Bloc and MVVM Pattern" />
+            <div class="cert-title">Flutter Advanced Course: Bloc and MVVM Pattern [Arabic]</div>
+            <div class="cert-meta">
+              المدة: 16 ساعة تدريبية متقدمة | التاريخ: 25 ديسمبر 2026<br />
+              رقم الشهادة: UC-17741a32-aa8b-4d10-b5c8-1d663f0a883e
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>المطور: مصطفى أحمد عبد المنعم سرور | سجل المطور على Google Play</span>
+      <span>صفحة 2</span>
+    </div>
+  </section>
+
+<!-- =========================================================
+       الصفحة 3: الشبكة الشجرية التفاعلية لمنصة توصيلة بالكامل
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">2</div>
+        <h2 class="page-title">الهيكل الشبكي التفاعلي لمنظومة توصيلة بالكامل</h2>
+      </div>
+      <span class="page-subtitle-tag">خريطة المكونات والارتباط اللحظي</span>
+    </div>
+
+    <div class="interactive-hint no-print">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 16v-4M12 8h.01"></path>
+      </svg>
+      <span>عرض تفاعلي: اضغط على "منصة توصيلة" ثم اختر أي مكون لاستعراض تفرعاته وتفاصيله داخل نفس الصفحة.</span>
+    </div>
+
+    <div class="tree-root-wrap">
+      <!-- المستوى 1: العقدة الجذرية -->
+      <button type="button" class="tree-node-root" onclick="toggleMasterTree()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2.2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>منصة توصيلة — المنظومة المتكاملة (اضغط للفتح / الطي)</span>
+      </button>
+
+      <!-- المستوى 2: الـ 5 مكونات الرئيسية -->
+      <div id="master-tree-panel" class="collapsible-panel open">
+        <div class="tree-stem-v"></div>
+        <div class="tree-branch-bar"></div>
+
+        <div class="tree-level-2">
+          <div class="tree-col">
+            <div class="tree-col-line"></div>
+            <button type="button" class="tree-node-btn active" id="btn-pillar-customer" onclick="selectPillar('customer', this)">
+              <span class="node-title">تطبيق العملاء</span>
+              <span class="node-sub">Flutter / Android</span>
+            </button>
+          </div>
+
+          <div class="tree-col">
+            <div class="tree-col-line"></div>
+            <button type="button" class="tree-node-btn" id="btn-pillar-driver" onclick="selectPillar('driver', this)">
+              <span class="node-title">تطبيق الكابتن</span>
+              <span class="node-sub">دليفري ودرايفر</span>
+            </button>
+          </div>
+
+          <div class="tree-col">
+            <div class="tree-col-line"></div>
+            <button type="button" class="tree-node-btn" id="btn-pillar-admin" onclick="selectPillar('admin', this)">
+              <span class="node-title">تطبيق الإدارة</span>
+              <span class="node-sub">الرقابة والتحكم</span>
+            </button>
+          </div>
+
+          <div class="tree-col">
+            <div class="tree-col-line"></div>
+            <button type="button" class="tree-node-btn" id="btn-pillar-bots" onclick="selectPillar('bots', this)">
+              <span class="node-title">البوتات الذكية</span>
+              <span class="node-sub">ماسنجر وتيليجرام</span>
+            </button>
+          </div>
+
+          <div class="tree-col">
+            <div class="tree-col-line"></div>
+            <button type="button" class="tree-node-btn" id="btn-pillar-backend" onclick="selectPillar('backend', this)">
+              <span class="node-title">السيرفر والذكاء</span>
+              <span class="node-sub">Node.js + Gemini + Cloud</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- المستوى 3 و 4: التفرعات التفصيلية للمكون المختار داخل نفس الصفحة -->
+        <div class="sub-tree-box" id="dynamic-subtree-container">
+          <!-- يتم تعبئة التفرعات ديناميكياً بالـ JavaScript عند الضغط، مع عرض افتراضي لتطبيق العملاء للطباعة -->
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="subtree-heading" style="font-size:13.5px; color:var(--slate);">مكونات تطبيق العملاء (اضغط على أي فرع لعرض وظائفه):</strong>
+            <span id="subtree-badge" style="font-size:11px; font-weight:700; color:var(--teal-dark);">المستوى التفصيلي</span>
+          </div>
+
+          <div id="subtree-nodes-grid" class="sub-tree-grid-4">
+            <button type="button" class="sub-node-btn active" onclick="showNodeDetail('customer', 0, this)">
+              <span class="sub-node-title">الخدمات الثلاثة المتاحة</span>
+              <span class="sub-node-hint">دليفري، سيارات، سفر</span>
+            </button>
+            <button type="button" class="sub-node-btn" onclick="showNodeDetail('customer', 1, this)">
+              <span class="sub-node-title">طرق الطلب والمنيوهات</span>
+              <span class="sub-node-hint">صوت ذكي، كتابة، صور، منيوهات</span>
+            </button>
+            <button type="button" class="sub-node-btn" onclick="showNodeDetail('customer', 2, this)">
+              <span class="sub-node-title">العروض والتتبع الحي</span>
+              <span class="sub-node-hint">صورة السيارة والخريطة الحية</span>
+            </button>
+            <button type="button" class="sub-node-btn" onclick="showNodeDetail('customer', 3, this)">
+              <span class="sub-node-title">الأمان وعضوية VIP</span>
+              <span class="sub-node-hint">متابعة الأبناء، العناوين، التقييم</span>
+            </button>
+          </div>
+
+          <div id="node-detail-box" class="detail-reveal-card open">
+            <div id="detail-reveal-title" class="detail-reveal-title">تفاصيل فرع: الخدمات الثلاثة المتاحة</div>
+            <ul id="detail-reveal-list" class="detail-list">
+              <li>خدمة الدليفري لتوصيل الطلبات والمأكولات والأدوية والمشتريات السريعة.</li>
+              <li>خدمة السيارات (الدرايفر) للمشاوير الداخلية مع عرض صورة السيارة وتقييم الكابتن.</li>
+              <li>خدمة السفر المنظمة للانتقال المريح بين المراكز والمحافظات بتحديد نقطة الانطلاق والوجهة وعدد المسافرين.</li>
+              <li>تحديد تلقائي ودقيق لنطاق العميل الجغرافي عبر الـ GPS أو العناوين المحفوظة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>منصة توصيلة — البنية الشبكية التفاعلية للمنظومة</span>
+      <span>صفحة 3</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       الصفحة 4: شبكة تطبيق العملاء + لقطات الشاشة الحقيقية
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">3</div>
+        <h2 class="page-title">شبكة تطبيق العملاء (Tawseela Customer App)</h2>
+      </div>
+      <span class="page-subtitle-tag">Flutter &amp; Dart | منشور على Google Play</span>
+    </div>
+
+    <div class="app-detail-layout">
+      <div class="app-tree-static">
+        <div class="app-root-badge orange">تطبيق توصيلة للعملاء</div>
+        <div class="tree-stem-v" style="height:12px;"></div>
+        <div class="tree-branch-bar" style="width:60%;"></div>
+        <div style="height:10px;"></div>
+
+        <div class="app-branches-2col">
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>1. واجهة الخدمات والمنيوهات</span></div>
+            <ul class="branch-card-items">
+              <li>تصفح منيوهات مطاعم الخارجة بالزوم ومعرفة الأسعار قبل الطلب.</li>
+              <li>ثلاث خدمات رئيسية: دليفري، سيارة مشاوير داخلية، ورحلات سفر.</li>
+              <li>جولة تعريفية تفاعلية عند أول استخدام ودعم الوضع الليلي.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-card-title"><span>2. إنشاء الطلب بالذكاء الاصطناعي</span></div>
+            <ul class="branch-card-items">
+              <li>تسجيل الطلب بالصوت وتفريغه وتعديله تلقائياً بـ Gemini AI.</li>
+              <li>إرفاق صور للمنتجات عبر الكاميرا أو معرض الهاتف.</li>
+              <li>حفظ العناوين المفضلة (المنزل، العمل) مع إحداثيات GPS.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-card-title"><span>3. غرفة عروض الأسعار الشفافة</span></div>
+            <ul class="branch-card-items">
+              <li>استقبال عروض الأسعار لحظياً بإشعارات فورية.</li>
+              <li>ظهور اسم الكابتن، رتبته، تقييمه، وصورة السيارة في الدرايفر والسفر.</li>
+              <li>تأكيد الحجز بمعاملة ذرية آمنة تمنع الأخطاء والتكرار.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>4. التتبع الحي والأمان للأسرة</span></div>
+            <ul class="branch-card-items">
+              <li>خريطة حية لحظية (عادية وقمر صناعي) لمتابعة الأبناء والأهل أثناء الرحلة.</li>
+              <li>تأكيد الاستلام وتقييم الكابتن بـ 5 نجوم أو فتح بلاغ رسمي للإدارة.</li>
+              <li>عضوية VIP ذهبية بأولوية فورية وسجل كامل لجميع الطلبات.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="screens-showcase">
+        <div class="phone-frame">
+          <img src="images/customer-home.jpg" alt="الرئيسية في تطبيق العملاء" />
+          <div class="phone-frame-caption">الرئيسية والمنيوهات</div>
+        </div>
+        <div class="phone-frame">
+          <img src="images/customer-offers.jpg" alt="عروض الأسعار وصورة السيارة" />
+          <div class="phone-frame-caption">عروض الأسعار والسيارة</div>
+        </div>
+        <div class="phone-frame">
+          <img src="images/customer-map.jpg" alt="التتبع الحي بالقمر الصناعي" />
+          <div class="phone-frame-caption">التتبع الحي بالخريطة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>تطبيق العملاء — تفرعات المكونات ولقطات التطبيق الفعلية</span>
+      <span>صفحة 4</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       الصفحة 5: شبكة تطبيق الكابتن + لقطات الشاشة الحقيقية
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">4</div>
+        <h2 class="page-title">شبكة تطبيق الكابتن (Tawseela Driver App)</h2>
+      </div>
+      <span class="page-subtitle-tag">Flutter &amp; Dart | دليفري + درايفر</span>
+    </div>
+
+    <div class="app-detail-layout">
+      <div class="app-tree-static">
+        <div class="app-root-badge">تطبيق توصيلة للكباتن</div>
+        <div class="tree-stem-v" style="height:12px;"></div>
+        <div class="tree-branch-bar" style="width:60%;"></div>
+        <div style="height:10px;"></div>
+
+        <div class="app-branches-2col">
+          <div class="branch-card">
+            <div class="branch-card-title"><span>1. التسجيل والتوثيق الرسمي</span></div>
+            <ul class="branch-card-items">
+              <li>تحديد التخصص (دليفري أو درايفر) ونطاق العمل (الخارجة / الداخلة).</li>
+              <li>إلزامية رفع 3 وثائق رسمية (البطاقة، رخصة القيادة، رخصة المركبة).</li>
+              <li>عدم تفعيل الحساب للعمل إلا بعد المراجعة والاعتماد من الإدارة.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>2. استقبال الطلبات والتسعير</span></div>
+            <ul class="branch-card-items">
+              <li>شاشة رنين فورية للطلبات حتى في الخلفية مع اختيار نغمة مخصصة.</li>
+              <li>حساب العمولة لحظياً والالتزام بالحد الأدنى لأسعار الدليفري.</li>
+              <li>تحكم كابتن الدرايفر في استقبال: رحلات داخلية، سفر، أو الاثنين معاً.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>3. تنفيذ الرحلة والبث المباشر</span></div>
+            <ul class="branch-card-items">
+              <li>بث الموقع الجغرافي في الخلفية عبر LiveLocationService أثناء الطلب النشط.</li>
+              <li>توجيه مباشر لخرائط Google Maps وأزرار اتصال وواتساب بالعميل.</li>
+              <li>إدارة إنهاء الطلب بمؤقت 60 ثانية، أو طلب الإلغاء واسترداد العمولة.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-card-title"><span>4. المحفظة ونظام الرتب والتحفيز</span></div>
+            <ul class="branch-card-items">
+              <li>محفظة إلكترونية وشحن برفع إيصال التحويل، ودعم رحلات السفر.</li>
+              <li>ترقية تلقائية (عادي ثم متميز ثم محترف VIP) لقبول عدة طلبات معاً.</li>
+              <li>سجل أوردرات وأرباح صافية مع فلترة بالتاريخ ووضع ليلي مريح.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="screens-showcase two">
+        <div class="phone-frame">
+          <img src="images/driver-home.jpg" alt="تسعير الطلب في تطبيق الكابتن" />
+          <div class="phone-frame-caption">شاشة التسعير والعمولة</div>
+        </div>
+        <div class="phone-frame">
+          <img src="images/driver-profile.jpg" alt="مخطط التميز الوظيفي للكابتن" />
+          <div class="phone-frame-caption">مخطط التميز والرتب</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>تطبيق الكابتن — تفرعات المكونات ولقطات التطبيق الفعلية</span>
+      <span>صفحة 5</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       الصفحة 6: شبكة تطبيق الإدارة والبوتات الذكية + اللقطات
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">5</div>
+        <h2 class="page-title">شبكة تطبيق الإدارة (Admin) وقنوات البوتات الذكية</h2>
+      </div>
+      <span class="page-subtitle-tag">رقابة شاملة + ذكاء اصطناعي بدون تحميل</span>
+    </div>
+
+    <div class="app-detail-layout">
+      <div class="app-tree-static">
+        <div class="app-root-badge slate">لوحة الإدارة المركزية والبوتات الذكية</div>
+        <div class="tree-stem-v" style="height:12px;"></div>
+        <div class="tree-branch-bar" style="width:60%;"></div>
+        <div style="height:10px;"></div>
+
+        <div class="app-branches-2col">
+          <div class="branch-card">
+            <div class="branch-card-title"><span>1. إدارة الكباتن والوثائق</span></div>
+            <ul class="branch-card-items">
+              <li>فحص المستندات الرسمية الـ 3 المشفرة على السيرفر وتفعيل الحسابات.</li>
+              <li>تعديل البيانات ونطاق العمل ونوع طلبات الدرايفر، أو الحظر الفوري.</li>
+              <li>متابعة حالة الاتصال المباشرة وإحصائيات الرحلات والتقييمات.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>2. المالية والشحن الآمن</span></div>
+            <ul class="branch-card-items">
+              <li>مراجعة إيصالات الشحن وقبولها بمعاملة Transaction ذرية مضمونة.</li>
+              <li>سجل حركات رصيد تفصيلي لكل كابتن (قبل وبعد كل عملية).</li>
+              <li>تحكم كامل في نسب العمولات وطرق الشحن وإصدارات التطبيقات.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card orange">
+            <div class="branch-card-title"><span>3. الرقابة والسجلات والعملاء</span></div>
+            <ul class="branch-card-items">
+              <li>سجل أوردرات لحظي بالإحصائيات والفلاتر ومؤشر البث المباشر.</li>
+              <li>إدارة شكاوى وبلاغات الكباتن والعملاء، والعملاء المميزين VIP.</li>
+              <li>إدارة البانرات والمنيوهات في تطبيق العملاء والترتيب بالسحب والإفلات.</li>
+            </ul>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-card-title"><span>4. بوتات ماسنجر وتيليجرام</span></div>
+            <ul class="branch-card-items">
+              <li>طلب فوري للدليفري والسيارات بدون تحميل تطبيق عبر فيسبوك وتيليجرام.</li>
+              <li>فهم العامية المصرية وتفريغ الفويس نوت عبر Gemini AI.</li>
+              <li>دعم مشاركة الموقع أو العنوان اليدوي وظهور صورة السيارة في العروض.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="screens-showcase two">
+        <div class="phone-frame">
+          <img src="images/admin-dashboard.jpg" alt="لوحة تحكم الأدمن وسجل الأوردرات" />
+          <div class="phone-frame-caption">لوحة الإدارة وسجل الأوردرات</div>
+        </div>
+        <div class="phone-frame">
+          <img src="images/bot-chat.jpg" alt="بوت الماسنجر وعرض السيارة" />
+          <div class="phone-frame-caption">بوت الماسنجر وعرض السيارة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>لوحة التحكم الإدارية والبوتات الذكية — الرقابة والتكامل</span>
+      <span>صفحة 6</span>
+    </div>
+  </section>
+
+<!-- =========================================================
+       الصفحة 7: البنية التقنية ولغات البرمجة والأمان الرقمي
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">6</div>
+        <h2 class="page-title">البنية التقنية، لغات البرمجة، ومنظومة الأمان</h2>
+      </div>
+      <span class="page-subtitle-tag">Tech Stack &amp; Cloud Architecture</span>
+    </div>
+
+    <div class="app-tree-static" style="margin-bottom:14px;">
+      <div class="app-root-badge slate">البنية الهندسية والتقنية لمنصة توصيلة</div>
+      <div class="tree-stem-v" style="height:12px;"></div>
+      <div class="tree-branch-bar" style="width:70%;"></div>
+      <div style="height:10px;"></div>
+
+      <div class="tech-grid" style="width:100%;">
+        <div class="tech-box orange">
+          <div class="tech-box-title">1. تطبيقات الموبايل الثلاثة (العملاء + الكابتن + الإدارة)</div>
+          <p style="font-size:11.5px; color:var(--slate-mid);">
+            مبنية بالكامل بإطار <strong>Flutter</strong> ولغة <strong>Dart</strong> من Google لعمل واجهات سريعة ومستقرة، مع إدارة حالة تفاعلية وخرائط حية ومراقبة مواقع لحظية.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">Dart</span>
+            <span class="tech-tag">Provider</span>
+            <span class="tech-tag">flutter_map</span>
+            <span class="tech-tag">OpenStreetMap</span>
+            <span class="tech-tag">Geolocator</span>
+            <span class="tech-tag">Google Sign-In</span>
+            <span class="tech-tag">record / audioplayers</span>
+          </div>
+        </div>
+
+        <div class="tech-box">
+          <div class="tech-box-title">2. السيرفر الخلفي وبوتات المحادثة (Backend &amp; APIs)</div>
+          <p style="font-size:11.5px; color:var(--slate-mid);">
+            سيرفر خلفي مستضاف سحابياً على منصة <strong>Render</strong> لإدارة المعاملات المالية الذرية، التوجيه الجغرافي، الإشعارات الفورية، والربط مع منصات التواصل.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express.js</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Meta Graph API</span>
+            <span class="tech-tag">Telegram Bot API</span>
+            <span class="tech-tag">Firebase Admin SDK</span>
+            <span class="tech-tag">Axios</span>
+          </div>
+        </div>
+
+        <div class="tech-box">
+          <div class="tech-box-title">3. محرك الذكاء الاصطناعي (AI Engine)</div>
+          <p style="font-size:11.5px; color:var(--slate-mid);">
+            دمج مباشر مع نماذج <strong>Google Gemini AI</strong> لفهم اللهجة المصرية العامية بدقة، وصياغة الطلبات النصية، وتفريغ التسجيلات الصوتية (Speech-to-Text) والتعديل الذكي عليها.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">Google Gemini AI</span>
+            <span class="tech-tag">gemini-3.1-flash-lite</span>
+            <span class="tech-tag">Speech-to-Text</span>
+            <span class="tech-tag">Arabic NLP</span>
+          </div>
+        </div>
+
+        <div class="tech-box orange">
+          <div class="tech-box-title">4. السحابة، قواعد البيانات، والتشفير (Cloud &amp; Security)</div>
+          <p style="font-size:11.5px; color:var(--slate-mid);">
+            بنية سحابية مؤمّنة على <strong>Google Firebase</strong> تضمن مزامنة لحظية للبيانات، معاملات مالية ذرية (Atomic Transactions)، وتشفير كامل لمستندات الكباتن (البطاقة، رخصة القيادة، رخصة المركبة) داخل السيرفر.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">Cloud Firestore</span>
+            <span class="tech-tag">Firebase Auth</span>
+            <span class="tech-tag">Firebase Storage</span>
+            <span class="tech-tag">FCM Push</span>
+            <span class="tech-tag">HTTPS / TLS</span>
+            <span class="tech-tag">HTML/CSS/JS Web</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>البنية التقنية ولغات البرمجة ومنظومة الأمان وتشفير البيانات</span>
+      <span>صفحة 7</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       الصفحة 8: الرؤية المستقبلية وقنوات الوصول السريع (QR Codes)
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title-wrap">
+        <div class="page-badge-num">7</div>
+        <h2 class="page-title">الرؤية المستقبلية في الوادي الجديد وقنوات الوصول</h2>
+      </div>
+      <span class="page-subtitle-tag">التوسع الجغرافي والربط التجاري</span>
+    </div>
+
+    <div class="app-tree-static">
+      <div class="app-root-badge orange">خارطة التوسع والتطوير المستقبلي لمنصة توصيلة</div>
+      <div class="tree-stem-v" style="height:12px;"></div>
+      <div class="tree-branch-bar" style="width:68%;"></div>
+      <div style="height:10px;"></div>
+
+      <div class="sub-tree-grid-3" style="width:100%; margin-top:0;">
+        <div class="branch-card">
+          <div class="branch-card-title"><span>1. تغطية مراكز المحافظة</span></div>
+          <ul class="branch-card-items">
+            <li>النجاح الفعلي حالياً في مركز الخارجة (أكثر من 7,500 طلب).</li>
+            <li>تعميم التجربة في المرحلة القادمة لتغطية: الداخلة، الفرافرة، وباريس.</li>
+            <li>تشغيل رحلات السفر المنظمة بين المراكز والمحافظات المجاورة.</li>
+          </ul>
+        </div>
+
+        <div class="branch-card orange">
+          <div class="branch-card-title"><span>2. دعم التجارة المحلية</span></div>
+          <ul class="branch-card-items">
+            <li>إتاحة منيوهات مطاعم الخارجة للمواطنين داخل التطبيق.</li>
+            <li>توسيع الشراكات والربط المباشر مع المتاجر والصيدليات والمحلات.</li>
+            <li>رفع مبيعات التجار المحليين وتسهيل وصول السلع للمنازل.</li>
+          </ul>
+        </div>
+
+        <div class="branch-card">
+          <div class="branch-card-title"><span>3. الأثر المجتمعي والأمان</span></div>
+          <ul class="branch-card-items">
+            <li>خلق فرص عمل منظمة لأبناء المحافظة (169 دليفري و 60 درايفر حالياً).</li>
+            <li>أمان كامل للأسرة عبر متابعة مسار الأبناء على الخريطة لايف.</li>
+            <li>حفظ وأرشفة كافة المستندات الرسمية للكباتن مشفرة على السيرفر.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; font-size:13px; font-weight:800; color:var(--slate);">
+      مسح رموز الاستجابة السريعة (QR Codes) للوصول المباشر للمنصة:
+    </div>
+
+    <div class="qr-footer-grid">
+      <div class="qr-card">
+        <div class="qr-box-small" id="qr-app-customer"></div>
+        <div>
+          <div class="qr-card-title">تطبيق توصيلة للعملاء</div>
+          <div style="font-size:10.5px; color:var(--muted);">تحميل التطبيق الرسمي من Google Play</div>
+          <span class="qr-card-url">twsilasystem.com/app</span>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-box-small" id="qr-telegram"></div>
+        <div>
+          <div class="qr-card-title">بوت تيليجرام الرسمي</div>
+          <div style="font-size:10.5px; color:var(--muted);">طلب فوري بدون تحميل تطبيق</div>
+          <span class="qr-card-url">t.me/twsila_app_bot</span>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-box-small" id="qr-messenger"></div>
+        <div>
+          <div class="qr-card-title">رسائل صفحة فيسبوك</div>
+          <div style="font-size:10.5px; color:var(--muted);">اطلب مباشرة عبر ماسنجر</div>
+          <span class="qr-card-url">m.me/1110792098782937</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom-bar" style="margin-top:14px; margin-bottom:14px;">
+      <div>المؤسس والمطور: <strong>م. مصطفى أحمد عبد المنعم سرور</strong> | مطور تطبيقات Flutter (12 تطبيقاً على Google Play)</div>
+      <div>للتواصل المباشر: <strong>01113606669</strong> | البوابة: <strong>twsilasystem.com</strong></div>
+    </div>
+
+    <div class="page-footer">
+      <span>منصة توصيلة — الرؤية المستقبلية وقنوات الوصول المباشر</span>
+      <span>صفحة 8</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       سكربت التفاعل للشبكة الشجرية وتوليد رموز الـ QR Code
+       ========================================================= -->
+  <script>
+    const treeData = {
+      customer: {
+        heading: "مكونات تطبيق العملاء (tawseela_customer) — اضغط على أي فرع للتفاصيل:",
+        badge: "Flutter / Dart",
+        nodes: [
+          {
+            title: "الخدمات الثلاثة المتاحة",
+            hint: "دليفري، سيارات، سفر",
+            details: [
+              "خدمة الدليفري لتوصيل الطلبات والمأكولات والأدوية والمشتريات السريعة.",
+              "خدمة السيارات (الدرايفر) للمشاوير الداخلية مع عرض صورة السيارة وتقييم الكابتن.",
+              "خدمة السفر المنظمة للانتقال المريح بين المراكز والمحافظات بتحديد نقطة الانطلاق والوجهة وعدد المسافرين.",
+              "تحديد تلقائي ودقيق لنطاق العميل الجغرافي عبر الـ GPS أو العناوين المحفوظة."
+            ]
+          },
+          {
+            title: "طرق الطلب والمنيوهات",
+            hint: "صوت ذكي، كتابة، صور، منيوهات",
+            details: [
+              "استعراض منيوهات مطاعم الخارجة بالزوم في البانر العلوي ومعرفة الأسعار قبل الطلب.",
+              "إنشاء الطلب بالكتابة أو بالتسجيل الصوتي الذكي وتفريغه وتعديله عبر Gemini AI.",
+              "إرفاق صورة اختيارية للمنتج من الكاميرا أو معرض الهاتف لتوضيح الطلب للكابتن.",
+              "إدارة العناوين المحفوظة (المنزل، العمل) لإعادة الطلب بضغطة واحدة."
+            ]
+          },
+          {
+            title: "العروض والتتبع الحي",
+            hint: "صورة السيارة والخريطة الحية",
+            details: [
+              "استقبال عروض الأسعار التنافسية لحظياً مع تقييم الكابتن ورتبته وسعره.",
+              "عرض صورة سيارة الكابتن بوضوح في عروض الدرايفر والسفر قبل الموافقة.",
+              "تتبع حي ومباشر لحركة الكابتن على الخريطة (العادية والقمر الصناعي).",
+              "تواصل مباشر مع الكابتن عبر الاتصال الهاتفي أو واتساب من داخل شاشة التتبع."
+            ]
+          },
+          {
+            title: "الأمان وعضوية VIP",
+            hint: "متابعة الأبناء، العناوين، التقييم",
+            details: [
+              "أمان تام لأولياء الأمور لمتابعة مسار أولادهم أثناء التوصيل لحظة بلحظة على الخريطة.",
+              "نظام تأكيد استلام الطلب والتقييم الإلزامي بالنجوم لضمان جودة الخدمة.",
+              "عضوية كبار العملاء VIP بواجهة ذهبية مميزة وأولوية قصوى في عرض الطلبات.",
+              "تسجيل دخول مرن عبر البريد أو Google Sign-In وحماية شاملة ضد الحسابات المخالفة."
+            ]
+          }
+        ]
+      },
+      driver: {
+        heading: "مكونات تطبيق الكابتن (tawseela) — اضغط على أي فرع للتفاصيل:",
+        badge: "دليفري ودرايفر",
+        nodes: [
+          {
+            title: "التسجيل والوثائق الرسمية",
+            hint: "3 مستندات رسمية مشفرة",
+            details: [
+              "اختيار نوع العمل (كابتن دليفري أو كابتن درايفر) وتحديد نطاق العمل الأساسي.",
+              "رفع 3 مستندات رسمية إلزامية: البطاقة الشخصية، رخصة القيادة، ورخصة المركبة.",
+              "عدم السماح بالعمل إلا بعد المراجعة والاعتماد الرسمي من لوحة تحكم الإدارة.",
+              "حفظ وتشفير جميع البيانات والمستندات داخل السيرفر للرجوع إليها عند الطلب."
+            ]
+          },
+          {
+            title: "الرنين الفوري والتسعير",
+            hint: "تنبيه المكالمات وتحديد النطاق",
+            details: [
+              "شاشة استقبال طلبات فورية برنين مستمر حتى لو الهاتف مغلق أو التطبيق بالخلفية.",
+              "إمكانية تخصيص نغمة الرنين أو إيقافها والتحكم الكامل من إعدادات التطبيق.",
+              "حساب العمولة تلقائياً لحظة كتابة السعر مع تطبيق الحد الأدنى لسعر الدليفري.",
+              "حرية تحكم كابتن الدرايفر في استقبال: رحلات داخلية فقط، سفر فقط، أو الاثنين معاً."
+            ]
+          },
+          {
+            title: "تنفيذ الرحلة والتتبع",
+            hint: "خرائط جوجل والبث الحي",
+            details: [
+              "خدمة بث موقع لحظية (LiveLocationService) تعمل في الخلفية طوال الطلب النشط.",
+              "فتح مسار العميل مباشرة على خرائط Google Maps بضغطة واحدة.",
+              "إنهاء الطلب مع عداد 60 ثانية لتأكيد العميل، أو طلب الإلغاء واسترداد العمولة.",
+              "نظام إبلاغ سريع وواضح للإدارة عن أي مشكلة أو نزاع أثناء تنفيذ الطلب."
+            ]
+          },
+          {
+            title: "المحفظة ونظام الرتب",
+            hint: "عادي، متميز، محترف VIP",
+            details: [
+              "محفظة إلكترونية لمتابعة الرصيد وطلب الشحن برفع إيصال التحويل.",
+              "دعم استثنائي لرحلات السفر بالرصيد السالب عند اللزوم دون تعطيل الرحلة.",
+              "مخطط التميز الوظيفي (عادي ← متميز ← محترف VIP) لزيادة عدد الطلبات المتزامنة.",
+              "سجل كامل للأوردرات الناجحة وحساب صافي الأرباح مع فلترة بالتاريخ."
+            ]
+          }
+        ]
+      },
+      admin: {
+        heading: "مكونات تطبيق الإدارة (tawseela_admin) — اضغط على أي فرع للتفاصيل:",
+        badge: "الرقابة والتحكم المركزي",
+        nodes: [
+          {
+            title: "إدارة الكباتن وتوثيقهم",
+            hint: "تفعيل، تعديل، حظر",
+            details: [
+              "مراجعة ملفات الكباتن الجدد وفحص المستندات الـ 3 قبل تفعيل الحساب.",
+              "تعديل بيانات الكابتن ونطاق عمله ونوع رحلات الدرايفر مباشرة من الملف.",
+              "متابعة حالة اتصال الكباتن (متاح / مغلق) وإجمالي رحلاتهم وتقييماتهم.",
+              "صلاحية الحظر وفك الحظر الفوري مع استقبال تظلمات الكباتن المحظورين."
+            ]
+          },
+          {
+            title: "الإدارة المالية والشحن",
+            hint: "Transaction ذري وسجل الرصيد",
+            details: [
+              "مراجعة طلبات الشحن وقبولها بمعاملة Transaction ذرية تضمن إضافة الرصيد بأمان.",
+              "سجل حركات رصيد تفصيلي لكل كابتن يوضح الرصيد قبل وبعد كل عملية شحن أو خصم.",
+              "سجل الشحن المعتمد مع الفلترة بالتاريخ ونوع الكابتن وطريقة الدفع وحساب الإجمالي.",
+              "إمكانية التعديل اليدوي للرصيد محمي برقم سري إداري خاص."
+            ]
+          },
+          {
+            title: "سجل الأوردرات والبلاغات",
+            hint: "إحصائيات، نزاعات، تتبع",
+            details: [
+              "عرض جميع الأوردرات (دليفري، درايفر، سفر) مع إحصائيات الناجحة والملغية والنزاعات.",
+              "مؤشر حي لحالة البث المباشر لكل أوردر مع إمكانية فتح صفحة التتبع من الإدارة.",
+              "قسم مستقل لبلاغات الكباتن وقسم لبلاغات العملاء لحل النزاعات وحفظ الحقوق.",
+              "البحث السريع برقم الطلب التسلسلي، رقم العميل، اسم الكابتن، أو التاريخ."
+            ]
+          },
+          {
+            title: "العملاء والإعدادات والبنرات",
+            hint: "VIP، عمولات، منيوهات",
+            details: [
+              "إدارة قاعدة بيانات العملاء عبر جميع المنصات مع تمييز عملاء VIP والطلب المباشر.",
+              "التحكم الكامل في نسب العمولات (دليفري، درايفر، سفر)، وحدود الرتب، وإصدارات التطبيق.",
+              "إدارة وإضافة وترتيب صور البنرات ومنيوهات المطاعم في تطبيق العملاء بالسحب والإفلات.",
+              "إرسال إشعارات فورية مخصصة للعملاء أو الكباتن في أي وقت."
+            ]
+          }
+        ]
+      },
+      bots: {
+        heading: "مكونات قنوات البوتات الذكية (ماسنجر وتيليجرام) — اضغط على أي فرع:",
+        badge: "طلب بدون تحميل تطبيق",
+        nodes: [
+          {
+            title: "بوت فيسبوك ماسنجر",
+            hint: "Meta Graph API",
+            details: [
+              "استقبال طلبات الدليفري والسيارات مباشرة من رسائل صفحة فيسبوك الرسمية.",
+              "استقبال الطلبات النصية أو الرسائل الصوتية أو الصور وتحويلها لطلبات منظمة.",
+              "دعم تحديد الموقع عبر صفحة الويب أو كتابة العنوان يدوياً بتحديد المركز.",
+              "إرسال كارت عرض السعر للعميل شاملاً صورة السيارة والسعر والتقييم."
+            ]
+          },
+          {
+            title: "بوت تيليجرام الرسمي",
+            hint: "Telegram Bot API",
+            details: [
+              "ربط حساب العميل برقم هاتفه لمرة واحدة وتوحيد سجل رحلاته وميزة الـ VIP.",
+              "تفريغ الرسائل الصوتية بالعامية المصرية عبر Gemini AI وتحويلها لطلب منظم.",
+              "إرسال عروض الأسعار للعميل مع صورة السيارة في رحلات الدرايفر وروابط التتبع.",
+              "استقبال تأكيد الاستلام والتقييم بالنجوم الخمسة أو فتح بلاغ للإدارة."
+            ]
+          },
+          {
+            title: "الطلب المباشر والشراكات",
+            hint: "أكواد سريعة ومتجر الضمراني",
+            details: [
+              "ميزة الطلب المباشر السريع بكود خاص للعملاء المتكررين لتجاوز خطوات الموقع.",
+              "تكامل مباشر مع طلبات المتاجر الشريكة (مثل متجر أولاد الضمراني) لتخطي الترحيب.",
+              "تحكم كامل من لوحة الأدمن في تفعيل أو إيقاف الميزة أو تعديل الكود والعنوان."
+            ]
+          }
+        ]
+      },
+      backend: {
+        heading: "مكونات السيرفر الخلفي، الذكاء الاصطناعي، والسحابة — اضغط على أي فرع:",
+        badge: "Node.js + Gemini + Firebase",
+        nodes: [
+          {
+            title: "السيرفر الخلفي (Render)",
+            hint: "Node.js & Express APIs",
+            details: [
+              "إدارة عمليات قبول العروض وخصم العمولات واستردادها عبر Atomic Transactions.",
+              "توجيه الطلبات الجديدة لحظياً لكباتن نفس النطاق الجغرافي والتخصص.",
+              "إنهاء الطلبات تلقائياً بعد انتهاء مهلة التأكيد وإغلاق الطلبات المعلقة القديمة.",
+              "توفير واجهات برمجية سريعة لتفريغ الصوت، التقييم، البلاغات، وإعداد الحسابات."
+            ]
+          },
+          {
+            title: "الذكاء الاصطناعي (Gemini)",
+            hint: "gemini-3.1-flash-lite",
+            details: [
+              "فهم وصياغة طلبات الدليفري والمشاوير باللهجة المصرية العامية بدقة.",
+              "تفريغ الرسائل الصوتية في تطبيق العملاء وبوتات الماسنجر والتيليجرام.",
+              "تعديل الطلبات تراكمياً بالصوت عند إضافة أو تغيير أي صنف أو وجهة.",
+              "أسلوب مخصص للرد على كبار العملاء VIP وتنسيق التفاصيل للكباتن."
+            ]
+          },
+          {
+            title: "السحابة والأمان (Firebase)",
+            hint: "Firestore, Storage, Auth, FCM",
+            details: [
+              "Cloud Firestore لمزامنة الأوردرات والعروض والخرائط في أجزاء من الثانية.",
+              "Firebase Authentication للمصادقة الآمنة ودعم الحساب المزدوج للكابتن والعميل.",
+              "Firebase Storage لحفظ الوثائق الرسمية الـ 3 والصور مشفرة ومحمية.",
+              "Firebase Cloud Messaging لإطلاق التنبيهات الفورية وشاشات الرنين."
+            ]
+          },
+          {
+            title: "بوابة الويب (twsilasystem)",
+            hint: "track.html & location.html",
+            details: [
+              "صفحة تتبع حي عبر المتصفح (track.html) لمشاهدة حركة الكابتن لعملاء البوتات والأدمن.",
+              "صفحة تحديد الموقع الجغرافي التفاعلية (location.html) لعملاء الماسنجر.",
+              "استضافة صفحات سياسة الخصوصية الرسمية وشروط وعقد الاستخدام الإلكتروني."
+            ]
+          }
+        ]
+      }
+    };
+
+    function toggleMasterTree() {
+      const panel = document.getElementById('master-tree-panel');
+      if (panel) {
+        panel.classList.toggle('open');
+      }
+    }
+
+    function selectPillar(pillarKey, btnEl) {
+      const data = treeData[pillarKey];
+      if (!data) return;
+
+      document.querySelectorAll('.tree-node-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const panel = document.getElementById('master-tree-panel');
+      if (panel && !panel.classList.contains('open')) {
+        panel.classList.add('open');
+      }
+
+      document.getElementById('subtree-heading').textContent = data.heading;
+      document.getElementById('subtree-badge').textContent = data.badge;
+
+      const grid = document.getElementById('subtree-nodes-grid');
+      grid.className = data.nodes.length === 3 ? 'sub-tree-grid-3' : 'sub-tree-grid-4';
+      grid.innerHTML = '';
+
+      data.nodes.forEach((node, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-node-btn' + (idx === 0 ? ' active' : '');
+        btn.onclick = function() { showNodeDetail(pillarKey, idx, this); };
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'sub-node-title';
+        titleSpan.textContent = node.title;
+
+        const hintSpan = document.createElement('span');
+        hintSpan.className = 'sub-node-hint';
+        hintSpan.textContent = node.hint;
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(hintSpan);
+        grid.appendChild(btn);
+      });
+
+      showNodeDetail(pillarKey, 0, grid.firstElementChild);
+    }
+
+    function showNodeDetail(pillarKey, nodeIndex, btnEl) {
+      const data = treeData[pillarKey];
+      if (!data || !data.nodes[nodeIndex]) return;
+
+      document.querySelectorAll('#subtree-nodes-grid .sub-node-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const node = data.nodes[nodeIndex];
+      document.getElementById('detail-reveal-title').textContent = 'تفاصيل فرع: ' + node.title;
+
+      const list = document.getElementById('detail-reveal-list');
+      list.innerHTML = '';
+      node.details.forEach(itemText => {
+        const li = document.createElement('li');
+        li.textContent = itemText;
+        list.appendChild(li);
+      });
+
+      document.getElementById('node-detail-box').classList.add('open');
+    }
+
+    function toggleAllInteractive(openState) {
+      const panel = document.getElementById('master-tree-panel');
+      const detailBox = document.getElementById('node-detail-box');
+      if (panel) {
+        if (openState) panel.classList.add('open');
+        else panel.classList.remove('open');
+      }
+      if (detailBox) {
+        if (openState) detailBox.classList.add('open');
+        else detailBox.classList.remove('open');
+      }
+    }
+
+    function generateQrSafely(elementId, url, sizePx) {
+      const el = document.getElementById(elementId);
+      if (!el || typeof QRCode === 'undefined') return;
+      try {
+        el.innerHTML = '';
+        new QRCode(el, {
+          text: url,
+          width: sizePx,
+          height: sizePx,
+          colorDark: '#0F172A',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (e) {
+        console.log('QR fallback:', e);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      generateQrSafely('qr-play-dev', 'https://play.google.com/store/apps/developer?id=Mostafa+Sroor', 66);
+      generateQrSafely('qr-app-customer', 'https://twsilasystem.com/app', 74);
+      generateQrSafely('qr-telegram', 'https://t.me/twsila_app_bot', 74);
+      generateQrSafely('qr-messenger', 'https://m.me/1110792098782937', 74);
+    });
+  </script>
+</body>
+</html>
